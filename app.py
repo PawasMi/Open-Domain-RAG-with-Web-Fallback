@@ -481,14 +481,27 @@ def generate_answer(
 
 
 # ==========================================================
-# ASK AI
+# ASK AI + LATENCY TRACKING
 # ==========================================================
 
 def ask_ai(question):
 
-    retrieval = retrieve_context(
-        question
+    # Start total execution timer
+    total_start = time.perf_counter()
+
+    # ------------------------------------------------------
+    # STEP 1: RETRIEVE CONTEXT
+    # ------------------------------------------------------
+
+    retrieval_start = time.perf_counter()
+
+    retrieval = retrieve_context(question)
+
+    retrieval_latency = (
+        time.perf_counter() - retrieval_start
     )
+
+    # Extract retrieval information
 
     context = retrieval["context"]
 
@@ -498,18 +511,59 @@ def ask_ai(question):
 
     chunks = retrieval["chunks"]
 
+    # ------------------------------------------------------
+    # STEP 2: GENERATE ANSWER
+    # ------------------------------------------------------
+
+    generation_start = time.perf_counter()
+
     answer = generate_answer(
         question,
         context,
         source
     )
 
+    generation_latency = (
+        time.perf_counter() - generation_start
+    )
+
+    # ------------------------------------------------------
+    # STEP 3: CALCULATE TOTAL LATENCY
+    # ------------------------------------------------------
+
+    total_latency = (
+        time.perf_counter() - total_start
+    )
+
+    # ------------------------------------------------------
+    # STEP 4: RETURN ALL RESULTS
+    # ------------------------------------------------------
+
     return {
+
+        "question": question,
+
         "answer": answer,
+
         "context": context,
+
         "source": source,
+
         "score": score,
-        "chunks": chunks
+
+        "chunks": chunks,
+
+        "retrieval_latency": round(
+            retrieval_latency, 3
+        ),
+
+        "generation_latency": round(
+            generation_latency, 3
+        ),
+
+        "total_latency": round(
+            total_latency, 3
+        )
     }
 
 
@@ -575,6 +629,25 @@ if question:
             score = result["score"]
 
             retrieved_chunks = result["chunks"]
+
+
+    # --------------------------------------------------
+    # LATENCY INFORMATION
+    # --------------------------------------------------
+
+    st.markdown("### ⏱️ Performance Metrics")
+
+    st.write(
+        f"Retrieval Time: {result['retrieval_latency']} sec"
+    )
+
+    st.write(
+        f"Generation Time: {result['generation_latency']} sec"
+    )
+
+    st.write(
+        f"Total Response Time: {result['total_latency']} sec"
+    )
 
         # --------------------------------------------------
         # ANSWER
