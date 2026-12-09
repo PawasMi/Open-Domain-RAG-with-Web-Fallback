@@ -653,7 +653,7 @@ if question:
         # ANSWER
         # --------------------------------------------------
 
-        st.markdown(answer)
+    st.markdown(answer)
 
         # --------------------------------------------------
         # SAVE ANSWER
