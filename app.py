@@ -666,6 +666,7 @@ if question:
             }
     )
 
+
         # --------------------------------------------------
         # SOURCE
         # --------------------------------------------------
@@ -694,8 +695,7 @@ if question:
         )
 
         st.caption(
-            f"Match Similarity: "
-            f"{score * 100:.1f}%"
+            f"Match Similarity: {score * 100:.1f}%"
         )
 
         st.caption(
@@ -708,9 +708,7 @@ if question:
 
         if source == "lecture":
 
-            with st.expander(
-                "📚 Relevant Transcript Chunks"
-            ):
+            with st.expander("📚 Relevant Transcript Chunks"):
 
                 for _, row in retrieved_chunks.iterrows():
 
@@ -736,9 +734,7 @@ if question:
 
         else:
 
-            with st.expander(
-                "🌐 Search Information"
-            ):
+            with st.expander("🌐 Search Information"):
 
                 st.write(
                     "The lecture did not contain "
@@ -749,5 +745,4 @@ if question:
                     "The assistant used external "
                     "knowledge to answer."
                 )
-
-    
+       
