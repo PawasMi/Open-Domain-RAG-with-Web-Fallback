@@ -1,6 +1,7 @@
 import joblib
 import streamlit as st
 import numpy as np
+import time
 
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
