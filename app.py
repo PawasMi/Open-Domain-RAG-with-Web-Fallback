@@ -618,94 +618,30 @@ if question:
 
     with st.chat_message("assistant"):
 
-        with st.spinner("🔍 Thinking..."):
+    with st.spinner("🔍 Thinking..."):
 
-            result = ask_ai(question)
+        result = ask_ai(question)
 
-            answer = result["answer"]
+        answer = result["answer"]
+        source = result["source"]
+        score = result["score"]
+        retrieved_chunks = result["chunks"]
 
-            source = result["source"]
+        st.markdown(answer)
 
-            score = result["score"]
-
-            retrieved_chunks = result["chunks"]
-
-
-    # --------------------------------------------------
-    # LATENCY INFORMATION
-    # --------------------------------------------------
-
-    st.markdown("### ⏱️ Performance Metrics")
-
-    st.write(
-        f"Retrieval Time: {result['retrieval_latency']} sec"
-    )
-
-    st.write(
-        f"Generation Time: {result['generation_latency']} sec"
-    )
-
-    st.write(
-        f"Total Response Time: {result['total_latency']} sec"
-    )
-
-        # --------------------------------------------------
-        # ANSWER
-        # --------------------------------------------------
-
-    st.markdown(answer)
-
-        # --------------------------------------------------
-        # SAVE ANSWER
-        # --------------------------------------------------
-
-    st.session_state.messages.append(
-            {
-                "role": "assistant",
-                "content": answer
-            }
-    )
-
-
-        # --------------------------------------------------
         # SOURCE
-        # --------------------------------------------------
-
         if source == "lecture":
-
-            st.success(
-                "📚 Answer generated from Lecture"
-            )
-
+            st.success("📚 Answer generated from Lecture")
         else:
+            st.info("🌐 Answer generated using External Knowledge")
 
-            st.info(
-                "🌐 Answer generated using External Knowledge"
-            )
-
-        # --------------------------------------------------
         # SIMILARITY
-        # --------------------------------------------------
+        st.progress(min(max(score, 0.0), 1.0))
 
-        st.progress(
-            min(
-                max(score, 0.0),
-                1.0
-            )
-        )
+        st.caption(f"Match Similarity: {score * 100:.1f}%")
+        st.caption(similarity_color(score))
 
-        st.caption(
-            f"Match Similarity: {score * 100:.1f}%"
-        )
-
-        st.caption(
-            similarity_color(score)
-        )
-
-        # --------------------------------------------------
         # TRANSCRIPT CHUNKS
-        # --------------------------------------------------
-
         if source == "lecture":
 
             with st.expander("📚 Relevant Transcript Chunks"):
@@ -728,21 +664,15 @@ if question:
 
                     st.divider()
 
-        # --------------------------------------------------
         # WEB SEARCH INFO
-        # --------------------------------------------------
-
         else:
 
             with st.expander("🌐 Search Information"):
 
                 st.write(
-                    "The lecture did not contain "
-                    "sufficient information."
+                    "The lecture did not contain sufficient information."
                 )
 
                 st.write(
-                    "The assistant used external "
-                    "knowledge to answer."
+                    "The assistant used external knowledge to answer."
                 )
-       
