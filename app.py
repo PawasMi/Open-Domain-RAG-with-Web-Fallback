@@ -615,41 +615,41 @@ if question:
     # ------------------------------------------------------
     # AI RESPONSE
     # ------------------------------------------------------
-
     with st.chat_message("assistant"):
 
-    with st.spinner("🔍 Thinking..."):
+        with st.spinner("🔍 Thinking..."):
 
-        result = ask_ai(question)
+            result = ask_ai(question)
 
-        answer = result["answer"]
-        source = result["source"]
-        score = result["score"]
-        retrieved_chunks = result["chunks"]
+            answer = result["answer"]
+            source = result["source"]
+            score = result["score"]
+            retrieved_chunks = result["chunks"]
 
-        st.markdown(answer)
+            st.markdown(answer)
 
-        # SOURCE
-        if source == "lecture":
-            st.success("📚 Answer generated from Lecture")
-        else:
-            st.info("🌐 Answer generated using External Knowledge")
+            # SOURCE
+            if source == "lecture":
+                st.success("📚 Answer generated from Lecture")
+            else:
+                st.info("🌐 Answer generated using External Knowledge")
 
-        # SIMILARITY
-        st.progress(min(max(score, 0.0), 1.0))
+            # SIMILARITY
+            st.progress(min(max(score, 0.0), 1.0))
 
-        st.caption(f"Match Similarity: {score * 100:.1f}%")
-        st.caption(similarity_color(score))
+            st.caption(f"Match Similarity: {score * 100:.1f}%")
 
-        # TRANSCRIPT CHUNKS
-        if source == "lecture":
+            st.caption(similarity_color(score))
 
-            with st.expander("📚 Relevant Transcript Chunks"):
+            # TRANSCRIPT CHUNKS
+            if source == "lecture":
 
-                for _, row in retrieved_chunks.iterrows():
+                with st.expander("📚 Relevant Transcript Chunks"):
 
-                    st.markdown(
-                        f"""
+                    for _, row in retrieved_chunks.iterrows():
+
+                        st.markdown(
+                            f"""
 ### Chunk {row['chunk_id']}
 
 **Time**
@@ -660,19 +660,20 @@ if question:
 
 {row['text']}
 """
+                        )
+
+                        st.divider()
+
+            # WEB SEARCH INFO
+            else:
+
+                with st.expander("🌐 Search Information"):
+
+                    st.write(
+                        "The lecture did not contain sufficient information."
                     )
 
-                    st.divider()
-
-        # WEB SEARCH INFO
-        else:
-
-            with st.expander("🌐 Search Information"):
-
-                st.write(
-                    "The lecture did not contain sufficient information."
-                )
-
-                st.write(
-                    "The assistant used external knowledge to answer."
-                )
+                    st.write(
+                        "The assistant used external knowledge to answer."
+                    )
+   
