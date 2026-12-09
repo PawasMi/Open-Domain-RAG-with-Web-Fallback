@@ -659,12 +659,12 @@ if question:
         # SAVE ANSWER
         # --------------------------------------------------
 
-        st.session_state.messages.append(
+    st.session_state.messages.append(
             {
                 "role": "assistant",
                 "content": answer
             }
-        )
+    )
 
         # --------------------------------------------------
         # SOURCE
