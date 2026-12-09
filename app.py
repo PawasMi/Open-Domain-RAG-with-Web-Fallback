@@ -646,27 +646,27 @@ if question:
             # --------------------------------------------------
             
                               
-st.markdown("### ⏱️ Performance Metrics")
+            st.markdown("### ⏱️ Performance Metrics")
 
-col1, col2, col3 = st.columns(3)
+            col1, col2, col3 = st.columns(3)
 
-with col1:
-    st.metric(
-        label="Retrieval Time",
-        value=f"{result['retrieval_latency']} sec"
-    )
+            with col1:
+                    st.metric(
+                        label="Retrieval Time",
+                        value=f"{result['retrieval_latency']} sec"
+            ) 
 
-with col2:
-    st.metric(
-        label="Generation Time",
-        value=f"{result['generation_latency']} sec"
-    )
+            with col2:
+                    st.metric(
+                        label="Generation Time",
+                        value=f"{result['generation_latency']} sec"
+            )
 
-with col3:
-    st.metric(
-        label="Total Response Time",
-        value=f"{result['total_latency']} sec"
-    )
+            with col3:
+                    st.metric(
+                        label="Total Response Time",
+                        value=f"{result['total_latency']} sec"
+            )
     
 
             # TRANSCRIPT CHUNKS
